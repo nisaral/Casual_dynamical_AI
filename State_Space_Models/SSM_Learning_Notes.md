@@ -1,60 +1,47 @@
-# State-Space Models — Expanded Study Notes
+# The State-Space Story — Study Notes
 
-**Primary deliverable (read this):** [`SSM_Learning_Notes.pdf`](SSM_Learning_Notes.pdf) — **27 pages**, full derivations, GPU theory, paper lineage, industry pipelines, code, and **14 explained figures**.
+**Read this:** [`SSM_Learning_Notes.pdf`](SSM_Learning_Notes.pdf) — **53 pages**, 10 chapters.
 
-**Figures folder:** `State_Space_Models/figures/`  
-**Regenerate figures:** `python State_Space_Models/scripts/gen_ssm_figures.py`  
-**Notebook:** `State_Space_Models/SSM_S4_Mamba_HiPPO.ipynb`  
-**Lecture:** https://www.youtube.com/watch?v=A7iAmVr0QE4
+Prose chapters with full derivations, production code, and **14 figures** explained in long captions. Every equation is preceded by the paragraph it compresses.
 
----
+## Chapter map
 
-## What’s in the PDF (by part)
+| Ch | Title | You leave able to… |
+|----|-------|--------------------|
+| 1 | Three strategies for remembering | Contrast Transformer / RNN / SSM with real cost formulas (KV bytes, prefill FLOPs, decode/token) |
+| 2 | The continuous world | Derive the forced solution, transfer function, stability, controllability, and the $O(N)$-bit capacity bound |
+| 3 | Stepping onto tokens | Derive ZOH and bilinear, compare the α-family, initialize Δ log-uniformly without breaking it |
+| 4 | One model, two faces | Prove scan ≡ FFT for LTI; work-vs-depth for all three algorithms |
+| 5 | HiPPO and S4 | Why random $A$ fails; the 4-step HiPPO derivation; DPLR + Woodbury; S4D initializations |
+| 6 | Mamba | Selection as a *derived* gate; associativity proof; the parallel scan |
+| 7 | Mamba-2 and SSD | Derive $T = L \odot (CB^\top)$; the chunked algorithm; Mamba-3 (ICLR 2026) |
+| 8 | The GPU chapter | Roofline math, arithmetic intensity, IO complexity, mixed-precision recipe |
+| 9 | Production systems: 2026 | Hybrid convergence (~75/25 + MoE), KV economics, vLLM sharp edges, distillation |
+| 10 | The plot, limits, and how to study | Timeline through Mamba-3; provable limits; 10-day plan; glossary; references |
 
-1. **Problem setup** — attention $O(L^2)$, KV-cache, complexity + memory growth graphs  
-2. **Continuous SSMs** — full variation-of-parameters derivation, impulse response, transfer functions + plots  
-3. **Discretization** — ZOH proof, bilinear/Tustin, half-life heatmap  
-4. **Unrolling / FFT** — kernel $K_m$, multi-scale modes, scan≡FFT numerical check  
-5. **HiPPO** — polynomial memory + eigenvalue spectrum figure  
-6. **S4 / S4D / DPLR / Woodbury / Cauchy** — structure for computable kernels  
-7. **H3 / Hyena → Mamba** — selection math, parallel scan monoid, architecture diagram  
-8. **Mamba-2 / SSD** — tensor-core chunking  
-9. **GPU theory** — HBM vs SRAM, roofline, fusion, IO complexity, numerics  
-10. **Code** — LTI + selective educational impl + HF / `mamba-ssm` production entry points  
-11. **Industry** — Codestral Mamba, Jamba, Granite hybrids, Nemotron-H-class, serving pipeline figure  
-12. **Limits, exercises, glossary, references**
+## What's in the code
 
----
+- Educational NumPy: ZOH, kernel construction, scan, causal FFT convolution (the scan ≡ FFT unit test)
+- Educational PyTorch selective scan — slow and honest
+- Production entry points: `mamba-ssm`, HF `AutoModelForCausalLM`, stateful `InferenceParams` decoding
+- `init_dt_bias` — the log-uniform timescale initialization
+- `build_param_groups` — the weight-decay exclusions that silently ruin long-range quality if you get them wrong
 
-## Figure guide (same as PDF captions)
+## Sources
+- Lectures: https://www.youtube.com/watch?v=A7iAmVr0QE4 · https://www.youtube.com/watch?v=BDTVVlUU1Ck
+- Papers: HiPPO → LSSL → S4/S4D → H3/Hyena → Mamba → Mamba-2/SSD → Gated DeltaNet → Mamba-3 → hybrids
+- Full reference list (foundational, limits, distillation, code) in the PDF's last chapter
 
-| File | What it teaches |
-|------|-----------------|
-| `fig01_impulse_response.png` | Real poles → forget speed |
-| `fig02_oscillatory_kernel.png` | Complex poles → ringing memory |
-| `fig03_discretization.png` | Continuous fade vs token samples |
-| `fig04_multiscale_kernel.png` | Diagonal SSM = sum of geometrics |
-| `fig05_scan_vs_fft.png` | LTI identity: scan = FFT conv |
-| `fig06_selective_vs_lti.png` | Why selection helps on spikes-in-noise |
-| `fig07_complexity.png` | $L^2$ vs $L\cdot N$ compute growth |
-| `fig08_memory_growth.png` | KV-cache vs flat SSM state |
-| `fig09_gpu_hierarchy.png` | Why fused kernels exist |
-| `fig10_parallel_scan.png` | Blelloch scan tree |
-| `fig11_hippo_eigs.png` | Stable multi-scale HiPPO spectrum |
-| `fig12_mamba_block.png` | Expand→Conv→SSM→Gate→Project |
-| `fig13_halflife.png` | $m_{1/2}=\ln2/(a\Delta)$ heatmap |
-| `fig14_industry_pipeline.png` | Long context → serve path |
-
----
-
-## How to study
-
-Open the **PDF** and read top to bottom. For each figure: read the caption, then the paragraphs above it. Re-derive boxed/numbered equations on paper. Run matching notebook cells. Use this Markdown only as a map / quick figure index while annotating.
-
-**Rebuild PDF after edits:**
+## Rebuild
 ```bash
 cd State_Space_Models
 python scripts/gen_ssm_figures.py
 pdflatex SSM_Learning_Notes.tex
-pdflatex SSM_Learning_Notes.tex
+pdflatex SSM_Learning_Notes.tex   # second pass for TOC and cross-references
 ```
+
+## How to read
+1. Read each chapter as prose first; skim the equations.
+2. Second pass: re-read the paragraph above each equation — the math only compresses that paragraph.
+3. Stare at each figure until the caption makes sense without looking back.
+4. Run the notebook checks (scan vs FFT, selective toy) — Chapter 10 has a 10-day plan built around them.
