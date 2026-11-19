@@ -1,0 +1,47 @@
+name: Notebook validation
+
+on:
+  push:
+    paths:
+      - '**/*.ipynb'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - '.github/workflows/notebooks.yml'
+  pull_request:
+    paths:
+      - '**/*.ipynb'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - '.github/workflows/notebooks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install CPU notebook dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Execute every notebook
+        run: python scripts/execute_notebooks.py --no-write --report reports/notebook-validation.json
+      - name: Preserve execution report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebook-validation
+          path: reports/notebook-validation.json
+          if-no-files-found: warn

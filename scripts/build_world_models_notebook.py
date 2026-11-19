@@ -150,6 +150,10 @@ for _ in range(800):
 print(f"Transitions collected: {len(dataset)}")
 print(f"Obs dim: {H*W}, example reward stats: "
       f"mean={np.mean([t[2] for t in dataset]):.3f}")
+validation_dataset = []
+for episode_index in range(100):
+    validation_dataset.extend(random_policy_rollout())
+print("Held-out episode transitions:", len(validation_dataset))
 ''')
 
 md(r'''
@@ -161,7 +165,13 @@ Dreamer uses a **Recurrent State-Space Model** with stochastic latents. We imple
 |--------|--------|------|
 | Encoder | $z_t = e_\theta(o_t)$ | Compress observation |
 | Dynamics | $z_{t+1} = f_\theta(z_t, a_t)$ | Latent transition under action |
-| Decoders | $\hat o_{t+1}, \hat r_t = d_\theta(z_{t+1})$ | Reconstruct obs + reward |
+| Observation decoder | $\hat o_{t+1}=d_\theta(z_{t+1})$ | Reconstruct next observation |
+| Reward head | $\hat r_t=r_\theta(z_t,a_t)$ | Predict reward from transition inputs |
+
+Reward must depend on the current state **and action**: a blocked move and an
+ordinary move can lead to the same next observation but have different costs.
+Encoding that cost only in the next latent can distort its state geometry and
+invite imagined-reward exploitation during planning.
 
 Training loss (one-step):
 
@@ -195,7 +205,7 @@ class MiniWorldModel(nn.Module):
             nn.Linear(hidden, obs_dim),
         )
         self.dec_r = nn.Sequential(
-            nn.Linear(z_dim, hidden), nn.Tanh(),
+            nn.Linear(z_dim + n_actions, hidden), nn.Tanh(),
             nn.Linear(hidden, 1),
         )
 
@@ -203,10 +213,11 @@ class MiniWorldModel(nn.Module):
         return self.enc(o)
 
     def imagine_step(self, z, a_idx):
-        a = F.one_hot(a_idx, self.n_actions).float()
-        z_next = self.dyn(torch.cat([z, a], dim=-1))
+        action_features = F.one_hot(a_idx, self.n_actions).float()
+        transition_inputs = torch.cat([z, action_features], dim=-1)
+        z_next = self.dyn(transition_inputs)
         o_hat = self.dec_o(z_next)
-        r_hat = self.dec_r(z_next).squeeze(-1)
+        r_hat = self.dec_r(transition_inputs).squeeze(-1)
         return z_next, o_hat, r_hat
 
 obs_dim = H * W
@@ -238,6 +249,16 @@ for step in range(1500):
 
 L = np.array(losses)
 print(f"Final loss total={L[-1,0]:.4f}  obs={L[-1,1]:.4f}  r={L[-1,2]:.4f}  z={L[-1,3]:.4f}")
+with torch.no_grad():
+    validation_observations = torch.tensor(np.stack([transition[0] for transition in validation_dataset]), device=device)
+    validation_actions = torch.tensor([transition[1] for transition in validation_dataset], dtype=torch.long, device=device)
+    validation_rewards = torch.tensor([transition[2] for transition in validation_dataset], dtype=torch.float32, device=device)
+    validation_next = torch.tensor(np.stack([transition[3] for transition in validation_dataset]), device=device)
+    validation_latent, validation_prediction, validation_reward_prediction = model.imagine_step(model.encode(validation_observations), validation_actions)
+    validation_accuracy = (validation_prediction.argmax(dim=-1) == validation_next.argmax(dim=-1)).float().mean().item()
+    validation_reward_mse = F.mse_loss(validation_reward_prediction, validation_rewards).item()
+assert validation_accuracy >= 0.98 and validation_reward_mse < 0.005
+print(f"Held-out episode next-state accuracy: {validation_accuracy:.3f}; reward MSE: {validation_reward_mse:.6f}")
 
 fig, ax = plt.subplots(figsize=(8, 3.5))
 ax.plot(L[:, 0], label="total", lw=1.5)
@@ -318,36 +339,56 @@ md(r'''
 **Model Predictive Control (simple):** for candidate action sequences, sum discounted imagined rewards; pick the best first action; replan each step (receding horizon).
 
 This is the continuous cousin of MCTS: both use the model as an interventional simulator.
+
+The start is six moves from the goal. A four-step planner with no terminal value
+cannot see that reward; sparse random shooting also misses useful sequences. Here
+we exhaustively score all $4^6$ sequences in a vectorized learned-model rollout.
+Stop accumulating rewards after a **predicted** terminal observation, otherwise
+the planner can exploit repeated imagined goal rewards. Goal/trap observation
+semantics are known in this toy task; transitions are not queried during search.
+Enumeration is limited to this tiny action space, not a scalable robotics planner.
+Because observations are finite one-hot Markov states, re-encode each predicted
+cell before the next simulated step. This projects the rollout back onto the
+training-state manifold instead of exploiting off-manifold latent drift. It is
+not appropriate for a general partially observed / continuous latent world model,
+which needs recurrent beliefs, multi-step training, and uncertainty-aware planning.
 ''')
 
 code(r'''
-@torch.no_grad()
-def mpc_action(model, pos, horizon=4, n_samples=80, gamma=0.97):
-    best_ret, best_seq = -1e9, None
-    o0 = torch.tensor(obs_vector(pos), device=device).unsqueeze(0)
-    z0 = model.encode(o0)
-    for _ in range(n_samples):
-        actions = [int(rng.integers(0, 4)) for _ in range(horizon)]
-        z = z0.clone()
-        G, disc = 0.0, 1.0
-        for a in actions:
-            z, _, r_hat = model.imagine_step(z, torch.tensor([a], device=device))
-            G += disc * float(r_hat.item())
-            disc *= gamma
-        if G > best_ret:
-            best_ret, best_seq = G, actions
-    return best_seq[0], best_seq, best_ret
+from itertools import product
 
-def run_mpc_episode(max_steps=20):
-    pos = START
+@torch.no_grad()
+def mpc_action(model, pos, horizon=6, gamma=0.97):
+    if horizon < 1 or model.n_actions ** horizon > 65536:
+        raise ValueError("Use a positive horizon with at most 65536 candidate sequences.")
+    candidate_actions = torch.tensor(list(product(range(model.n_actions), repeat=horizon)),
+                                     dtype=torch.long, device=device)
+    initial_observation = torch.tensor(obs_vector(pos), device=device).unsqueeze(0)
+    latent = model.encode(initial_observation).expand(candidate_actions.shape[0], -1)
+    returns = torch.zeros(candidate_actions.shape[0], device=device)
+    active = torch.ones(candidate_actions.shape[0], dtype=torch.bool, device=device)
+    goal_cell = GOAL[0] * W + GOAL[1]
+    trap_cell = TRAP[0] * W + TRAP[1]
+    for step_index in range(horizon):
+        latent, predicted_observation, predicted_reward = model.imagine_step(latent, candidate_actions[:, step_index])
+        returns += gamma ** step_index * active * predicted_reward
+        predicted_cell = predicted_observation.argmax(dim=-1)
+        active &= (predicted_cell != goal_cell) & (predicted_cell != trap_cell)
+        latent = model.encode(F.one_hot(predicted_cell, obs_dim).float())
+    best_index = int(returns.argmax().item())
+    best_sequence = candidate_actions[best_index].tolist()
+    return best_sequence[0], best_sequence, float(returns[best_index].item())
+
+def run_mpc_episode(max_steps=20, start=START):
+    pos = start
     path = [pos]
     rewards = []
-    for t in range(max_steps):
-        a, seq, val = mpc_action(model, pos)
-        nxt, r, done = step_true(pos, a)
-        path.append(nxt)
-        rewards.append(r)
-        pos = nxt
+    for step_index in range(max_steps):
+        action, sequence, imagined_return = mpc_action(model, pos)
+        next_position, reward, done = step_true(pos, action)
+        path.append(next_position)
+        rewards.append(reward)
+        pos = next_position
         if done:
             break
     return path, rewards
@@ -355,6 +396,12 @@ def run_mpc_episode(max_steps=20):
 path_mpc, rews = run_mpc_episode()
 print("MPC path:", path_mpc)
 print("Return:", sum(rews), "rewards:", np.round(rews, 3))
+assert path_mpc[-1] == GOAL and sum(rews) > 0.8
+evaluation_starts = [START, (1, 0), (2, 0), (2, 2), (0, 2)]
+evaluation_episodes = [run_mpc_episode(start=position) for position in evaluation_starts]
+assert all(path[-1] == GOAL for path, rewards in evaluation_episodes)
+print("Goal-reaching evaluation starts:", len(evaluation_episodes), "/", len(evaluation_starts))
+print("Evaluation returns:", [round(sum(rewards), 3) for path, rewards in evaluation_episodes])
 
 fig, ax = plt.subplots(figsize=(5, 3.5))
 for r in range(H):
@@ -391,7 +438,12 @@ $$
 
 **Why this matters:** reconstructing every pixel wastes capacity on textures irrelevant to control. Predicting **abstract state** aligns with planning and causal reasoning.
 
-Below: same grid, but we train only latent prediction $z_{t+1} \approx e(o_{t+1})$ with an EMA target encoder — no obs decoder in the loss.
+Below: same grid, with latent prediction $z_{t+1} \approx e(o_{t+1})$ and an EMA
+target encoder — no observation decoder in the loss. A VICReg-inspired variance
+penalty prevents the constant-embedding solution. Zero prediction loss or cosine
+similarity one alone cannot prove useful representations: check representation
+spread and action-conditioned next-state identification too. This is a small
+JEPA-inspired experiment, not a faithful V-JEPA implementation.
 ''')
 
 code(r'''
@@ -432,15 +484,22 @@ opt_j = torch.optim.Adam(
     list(jepa.context_enc.parameters()) + list(jepa.predictor.parameters()), lr=3e-3
 )
 j_losses = []
+j_variance_losses = []
 for step in range(1200):
     o, a, r, op = batchify(dataset)
     s_hat, s_tgt = jepa(o, a, op)
-    loss = F.mse_loss(s_hat, s_tgt)
+    prediction_loss = F.mse_loss(s_hat, s_tgt)
+    context_embeddings = jepa.context_enc(o)
+    embedding_std = torch.sqrt(context_embeddings.var(dim=0, unbiased=False) + 1e-4)
+    variance_loss = F.relu(1 - embedding_std).mean()
+    loss = prediction_loss + 0.1 * variance_loss
     opt_j.zero_grad(); loss.backward(); opt_j.step()
     jepa.ema_update(0.99)
-    j_losses.append(loss.item())
+    j_losses.append(prediction_loss.item())
+    j_variance_losses.append(variance_loss.item())
 
 print(f"JEPA final latent loss: {j_losses[-1]:.4f}")
+print(f"JEPA final variance penalty: {j_variance_losses[-1]:.4f}")
 
 # Probe: cosine sim of predicted vs target next latent on a batch
 o, a, r, op = batchify(dataset, 256)
@@ -448,6 +507,19 @@ with torch.no_grad():
     s_hat, s_tgt = jepa(o, a, op)
     cos = F.cosine_similarity(s_hat, s_tgt, dim=-1).mean().item()
 print(f"Mean cosine(pred, target next embed): {cos:.3f}")
+valid_positions = [(row, column) for row in range(H) for column in range(W) if LAYOUT[row][column] != "#"]
+position_observations = torch.tensor(np.stack([obs_vector(position) for position in valid_positions]), device=device)
+with torch.no_grad():
+    target_bank = jepa.target_enc(position_observations)
+    context_bank = jepa.context_enc(position_observations)
+    nearest_target = torch.cdist(s_hat, target_bank).argmin(dim=-1)
+    position_ids = torch.tensor([row * W + column for row, column in valid_positions], device=device)
+    state_prediction_accuracy = (position_ids[nearest_target] == op.argmax(dim=-1)).float().mean().item()
+    mean_embedding_std = context_bank.std(dim=0, unbiased=False).mean().item()
+assert mean_embedding_std > 0.25
+assert state_prediction_accuracy >= 0.85
+print(f"Mean embedding spread: {mean_embedding_std:.3f}")
+print(f"In-distribution next-state ID accuracy: {state_prediction_accuracy:.3f}")
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.5))
 axes[0].plot(j_losses, color="#2980B9")
@@ -456,22 +528,12 @@ axes[0].set_xlabel("step"); axes[0].grid(True, alpha=0.3)
 
 # Compare: reconstruction world model vs JEPA — capacity spent
 # Show that JEPA latent still clusters by true position
-with torch.no_grad():
-    positions = []
-    embeds = []
-    for r in range(H):
-        for c in range(W):
-            if LAYOUT[r][c] == "#":
-                continue
-            o = torch.tensor(obs_vector((r, c)), device=device).unsqueeze(0)
-            z = jepa.context_enc(o).cpu().numpy()[0]
-            positions.append((r, c))
-            embeds.append(z)
-embeds = np.stack(embeds)
+positions = valid_positions
+embeds = context_bank.cpu().numpy()
 # 2D PCA-ish via top 2 SVD dims
 embeds_c = embeds - embeds.mean(0)
-U, S, Vt = np.linalg.svd(embeds_c, full_matrices=False)
-xy = embeds_c @ Vt[:2].T
+left_vectors, singular_values, right_vectors = np.linalg.svd(embeds_c, full_matrices=False)
+xy = embeds_c @ right_vectors[:2].T
 for i, (r, c) in enumerate(positions):
     axes[1].scatter(xy[i, 0], xy[i, 1], s=80)
     axes[1].text(xy[i, 0], xy[i, 1], f"{r},{c}", fontsize=8)
@@ -580,6 +642,7 @@ World Models
 - Schrittwieser et al. (2020) — MuZero  
 - LeCun — A Path Towards Autonomous Machine Intelligence (JEPA)  
 - Bardes et al. — V-JEPA  
+- Bardes, Ponce & LeCun — VICReg (2022), variance-based anti-collapse regularization
 - Micheli et al. — Transformers are Sample-Efficient World Models  
 
 ---

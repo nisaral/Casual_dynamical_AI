@@ -1,0 +1,33 @@
+name: Learning question
+description: Ask about an equation, concept, exercise, or notebook you are studying.
+title: "[Learning] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions at every level are welcome. Please name the notebook and the point where you got stuck.
+        Do not include private data, passwords, or access tokens.
+  - type: input
+    id: notebook
+    attributes:
+      label: Notebook or topic
+      description: A repository path or notebook link is ideal.
+      placeholder: math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Where did you get stuck?
+      description: Include the equation, section, or cell and what you want to understand.
+    validations:
+      required: true
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What have you tried or understood so far?
+      description: A small example or your current interpretation helps us explain the missing step.
+  - type: textarea
+    id: learning_goal
+    attributes:
+      label: What explanation or example would help?

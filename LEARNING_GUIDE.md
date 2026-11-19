@@ -1,5 +1,8 @@
 # Learning Guide — Causal-Dynamical AI
 
+New here? [START_HERE.md](START_HERE.md) has beginner-friendly routes, local setup,
+and a Colab link for every notebook. Start there if the full curriculum feels large.
+
 This is the study path for the repo. Read it **alongside** the notebooks (not instead of them).  
 Each section answers three questions: **what**, **why it matters for AI**, and **what to verify by running code**.
 
@@ -243,6 +246,29 @@ MAML = “learn to learn” for agents that face nonstationary worlds.
 You can explain this pipeline without notes:
 
 > Encode observations → update belief/latent state → intervene with candidate actions in a model → score imagined trajectories (MCTS/MPC) → act → adapt the model or policy when the world shifts.
+
+---
+
+## Mathematics portfolio continuation
+
+The main phases above and the math portfolio use **different numbering**. All four
+math modules are now implemented; study them alongside the corresponding main phase:
+
+| Math module | What it adds | Bridge to the main curriculum |
+|-------------|--------------|-------------------------------|
+| 01 — Linear algebra | Spaces, subspaces, eigenvalues, SVD | Stable latent dynamics, memory modes, low-rank representations |
+| 02 — Least squares | Projection, normal equations / QR, pseudoinverse, ridge | System identification, inverse kinematics, regularized reward heads |
+| 03 — Optimization | GD / momentum, Newton, Gauss–Newton, LM, trust regions | Learning dynamics, sensor / actuator calibration, bounded policy updates |
+| 04 — Constraints | Lagrange multipliers, duality, KKT, SVM | Command allocation, constrained planning, classifier margins |
+
+Open [the portfolio index](math-for-machine-learning/README.md) for all 17 notebooks.
+Re-derive the assumptions, run each assertion, and inspect the failure modes before
+using an algorithm in a new task. A numerical command bound or classifier margin is
+not a robot safety guarantee.
+
+Once these foundations are comfortable, follow [ROADMAP.md](ROADMAP.md): start with
+continuous pendulum control, then integrate a noisy two-link reaching robot in
+simulation. Add learned dynamics, MPC, beliefs, and adaptation one component at a time.
 
 ---
 

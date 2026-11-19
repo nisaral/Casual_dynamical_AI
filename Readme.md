@@ -1,8 +1,46 @@
 # Causal-Dynamical AI
 
+[![Notebook validation](https://github.com/nisaral/Casual_dynamical_AI/actions/workflows/notebooks.yml/badge.svg)](https://github.com/nisaral/Casual_dynamical_AI/actions/workflows/notebooks.yml)
+[![30 notebooks](https://img.shields.io/badge/notebooks-30-blue)](START_HERE.md#notebook-index)
+[![Python 3.12 tested](https://img.shields.io/badge/Python-3.12%20tested-blue)](START_HERE.md#run-locally)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nisaral/Casual_dynamical_AI/blob/main/math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb)
+
+**Learn the math behind AI that remembers, reasons about interventions, and plans.**
+Work through 30 executable Python notebooks, from vector spaces and gradients to
+causal graphs, state-space models, and small learned world models.
+
+**Derive → implement → verify → visualize → connect to AI.** Read the saved outputs
+on GitHub, or run a notebook in Colab without setting up a local environment.
+The full suite runs on CPU; a GPU is not required.
+
+[Start here](START_HERE.md) · [All 30 notebooks](START_HERE.md#notebook-index) ·
+[Learning guide](LEARNING_GUIDE.md) · [Next milestones](ROADMAP.md)
+
+## Pick your path
+
+| You want to… | Start with | What comes next |
+|--------------|------------|-----------------|
+| Learn the math behind ML | [Vector spaces](math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb) | Least squares → optimization → constrained optimization / SVMs |
+| Understand dynamics and memory | [Flows on the line](Calculus%20%26%20Dynamics/1D%20flows/Stability%20%26%20Potential/Flows_on_the_Line.ipynb) | Stability → phase planes → chaos → SSMs |
+| See an agent plan | [MCTS look-ahead](Reasoning_and_Planning/MCTS_Lookahead_Planning.ipynb) | [Learned world models and MPC](World_Models/Dreamer_JEPA_World_Models.ipynb) → adaptation |
+
+The [starter guide](START_HERE.md) includes prerequisites, local setup, and a Colab
+launch link for every notebook. You do not need to read every paper before starting.
+
+## A preview: planning with a learned model
+
+![A model-predictive planner navigating a toy grid using learned transitions](World_Models/WM_C_mpc_path.png)
+
+This is an inspectable toy-grid experiment, **not** a robotics benchmark or a full
+DreamerV3 / V-JEPA / MuZero reproduction. [The roadmap](ROADMAP.md) separates what
+works today from the continuous-control and robotics work still to do.
+
 ## Why this repo?
 
-I'm fascinated by a specific gap in modern AI. Most current models are incredible "statistical pattern matchers." They predict the next word or pixel with mind-bending accuracy by interpolating across massive datasets. However, as noted by researchers like Yann LeCun (Ex-Meta) and Judea Pearl, they often lack an internal "physics" of the world.
+I'm interested in how an agent can move beyond prediction to model state, reason
+about interventions, and evaluate the consequences of actions. This notebook series
+explores the mathematical tools behind those capabilities, and where small models
+still fail.
 
 **The Shortcomings I'm exploring:**
 
@@ -20,13 +58,17 @@ In this repo, we study World Models not as a single architecture, but as a syste
 
 - **Latent World Models (DreamerV3/MuZero):** Models that learn a compressed "hidden state" of the world and "imagine" future trajectories to plan actions.
 - **Joint-Embedding Predictive Architectures (V-JEPA):** Meta's approach to learning by predicting missing pieces of a video or image in "concept space" rather than pixel space.
-- **State Space Models (Mamba/S4):** Using the math of continuous-time physics (ODEs) to give models infinitely long, efficient memory.
+- **State Space Models (Mamba/S4):** Connecting continuous-time dynamics (ODEs) to efficient long-sequence processing and memory.
 
 ---
 
 ## Prerequisites & Background
 
-This repo assumes you have a **high-level understanding of Machine Learning, Deep Learning, and Large Language Models (LLMs).** You don't need to be a math PhD, but you should be comfortable with how neural networks are trained (gradient descent, loss functions) and what problems standard Transformer-based LLMs face today.
+For the foundations route, start with **basic Python and algebra**. The later
+dynamics and optimization notebooks use calculus and matrix algebra; the SSM,
+world-model, and meta-learning notebooks benefit from familiarity with neural
+networks, loss functions, and PyTorch. Use [the learning paths](START_HERE.md#choose-a-learning-path)
+to fill gaps rather than treating the advanced material as an entry requirement.
 
 If you are new to the concept of **World Models**, **State Space Models**, or **Embodied AI**, here are some core concepts and papers to skim before diving in:
 
@@ -54,7 +96,18 @@ If you are new to the concept of **World Models**, **State Space Models**, or **
 | 7 | Embodiment / World Models (Dreamer-style + JEPA) | **Done** | `World_Models/Dreamer_JEPA_World_Models.ipynb` |
 | 8 | Meta-Learning (MAML, Reptile, few-shot adaptation) | **Done** | `Meta_Learning/MAML_and_Fast_Adaptation.ipynb` |
 
-**Study path:** start with `LEARNING_GUIDE.md` (plain-language tour of every phase), then run notebooks in order.
+**Study path:** choose an entry point in [START_HERE.md](START_HERE.md), then use
+[LEARNING_GUIDE.md](LEARNING_GUIDE.md) for the plain-language tour of every phase.
+
+**Done means educational coverage**, not a full DreamerV3, V-JEPA, MuZero, or robotics
+implementation. The repository now also includes a completed **17-notebook
+[Mathematics for Machine Learning portfolio](math-for-machine-learning/README.md)**:
+linear algebra, least squares, optimization, and constrained optimization / SVMs.
+Together with the 13 core notebooks, that makes **30 notebooks**.
+
+The next integration / robotics work and its acceptance criteria are in
+[ROADMAP.md](ROADMAP.md). The latest machine-readable execution results live in
+[reports/notebook-validation.json](reports/notebook-validation.json).
 
 ---
 
@@ -84,10 +137,20 @@ Causal-Dynamical-AI/
 │   └── Dreamer_JEPA_World_Models.ipynb
 ├── Meta_Learning/                       # Phase 8
 │   └── MAML_and_Fast_Adaptation.ipynb
+├── math-for-machine-learning/           # Independent Modules 01–04; 17 notebooks
+│   ├── 01_linear_algebra/
+│   ├── 02_least_squares/
+│   ├── 03_optimization/
+│   └── 04_constrained_optimization/
 ├── scripts/                             # notebook builders / executors
+├── START_HERE.md                        # Beginner paths and all 30 Colab links
 ├── LEARNING_GUIDE.md                    # plain-language study path
+├── CONTRIBUTING.md                      # Questions, corrections, and notebook contributions
+├── OUTREACH.md                          # Share-ready copy and learner outreach plan
+├── ROADMAP.md                           # Remaining world-model / robotics milestones
+├── reports/notebook-validation.json     # Fresh-kernel execution summary
 ├── requirements.txt
-└── README.md
+└── Readme.md
 ```
 
 ---
@@ -111,9 +174,14 @@ Causal-Dynamical-AI/
 
 ## Quick Start
 
+**No local setup:** [open the first math notebook in Colab](https://colab.research.google.com/github/nisaral/Casual_dynamical_AI/blob/main/math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb).
+For a local environment, use Python 3.12. The OS-specific
+[setup instructions](START_HERE.md#run-locally) cover virtual environments; the
+commands below assume you have activated yours:
+
 ```bash
-git clone https://github.com/Nisaral/Causal_dynamical_AI.git
-cd Causal_dynamical_AI
+git clone https://github.com/nisaral/Casual_dynamical_AI.git
+cd Casual_dynamical_AI
 
 python -m pip install -r requirements.txt
 jupyter lab
@@ -121,14 +189,24 @@ jupyter lab
 
 Open any notebook above. Figures are saved next to each notebook when cells are run.
 
-To rebuild / re-execute the Phase 1–6 continuation notebooks:
+To rebuild the generated notebooks (this resets their stored outputs):
 
 ```bash
 python scripts/build_inference_notebook.py
 python scripts/build_ssm_notebook.py
 python scripts/build_mcts_notebook.py
-python scripts/execute_notebooks.py
+python scripts/build_world_models_notebook.py
+python scripts/build_maml_notebook.py
+python scripts/build_math_portfolio.py
+python scripts/execute_notebooks.py --report reports/notebook-validation.json
 ```
+
+The executor discovers every source notebook, syntax-checks its cells, starts a fresh
+kernel with the invoking Python interpreter, and returns nonzero on any failure.
+It runs headlessly and shuts down each kernel before moving on. `--no-write` preserves
+stored notebook outputs, although cells can still save adjacent figures. To verify
+only the mathematics portfolio, run `python scripts/verify_math_notebooks.py`.
+GitHub Actions runs the full notebook validation on relevant pushes and pull requests.
 
 ---
 
@@ -151,6 +229,16 @@ python scripts/execute_notebooks.py
 
 ## Contributing & Chat
 
-This is a learning journey, not a finished product. If you find a mistake in a derivation or have a better way to implement a Mamba-scan, please open an **Issue** or a **PR**!
+Questions are welcome, including "I got stuck on this equation." Use the
+[learning-question form](https://github.com/nisaral/Casual_dynamical_AI/issues/new?template=learning_question.yml)
+or the [notebook-bug form](https://github.com/nisaral/Casual_dynamical_AI/issues/new?template=notebook_bug.yml).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for small first contributions and validation.
+
+Know someone learning ML? Share [the starter guide](https://github.com/nisaral/Casual_dynamical_AI/blob/main/START_HERE.md)
+or use the short posts in [OUTREACH.md](OUTREACH.md). Useful feedback and clearer
+explanations matter more than a star count.
+
+**License:** no license has been selected yet. Public visibility is not a grant of
+reuse rights; ask the maintainer before redistributing the material.
 
 > **Disclaimer:** This repo is for educational and research exploration purposes. I'm just an enthusiast trying to understand how we build the "whole car" of intelligence, not just the engine.

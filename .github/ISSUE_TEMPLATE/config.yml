@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Start here / all notebook launch links
+    url: https://github.com/nisaral/Casual_dynamical_AI/blob/main/START_HERE.md
+    about: Choose a learning path or open a notebook in Colab.
+  - name: World-model and robotics roadmap
+    url: https://github.com/nisaral/Casual_dynamical_AI/blob/main/ROADMAP.md
+    about: Check what is implemented and what is planned before proposing a new topic.

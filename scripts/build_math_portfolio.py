@@ -1375,9 +1375,16 @@ print(f"Top 2 Principal Components capture {np.sum(explained_variance_ratio[:2])
 
 
 if __name__ == "__main__":
+    from build_least_squares_notebooks import build_all as build_least_squares
+    from build_optimization_notebooks import build_all as build_optimization
+    from build_constrained_notebooks import build_all as build_constrained
+
     print("Building Math for Machine Learning notebooks...")
     build_vector_spaces()
     build_fundamental_subspaces()
     build_eigenvalues()
     build_svd_from_scratch()
-    print("All Phase 1 notebooks built successfully!")
+    build_least_squares()
+    build_optimization()
+    build_constrained()
+    print("All 17 notebooks across Modules 01–04 built successfully!")

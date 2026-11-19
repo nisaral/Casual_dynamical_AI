@@ -1,0 +1,157 @@
+{
+  "python_version": "3.12.10",
+  "passed": 30,
+  "failed": 0,
+  "results": [
+    {
+      "notebook": "Calculus & Dynamics/1D flows/Bifurcations/Bifurcations.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 9.055
+    },
+    {
+      "notebook": "Calculus & Dynamics/1D flows/Stability & Potential/Flows_on_the_Line.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 14.679
+    },
+    {
+      "notebook": "Calculus & Dynamics/2D flows/Limit Cycles/Limit_Cycles.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 13.748
+    },
+    {
+      "notebook": "Calculus & Dynamics/2D flows/Linear system/Linear_Systems.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 20.685
+    },
+    {
+      "notebook": "Calculus & Dynamics/2D flows/Phase_Plane/Phase_Plane.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 18.56
+    },
+    {
+      "notebook": "Calculus & Dynamics/chaos/Discrete_Maps_Hyperbolic.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 223.199
+    },
+    {
+      "notebook": "Calculus & Dynamics/chaos/fractals/fratals.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 32.685
+    },
+    {
+      "notebook": "math-for-machine-learning/01_linear_algebra/eigenvalues.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 11.661
+    },
+    {
+      "notebook": "math-for-machine-learning/01_linear_algebra/fundamental_subspaces.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 3.123
+    },
+    {
+      "notebook": "math-for-machine-learning/01_linear_algebra/svd_from_scratch.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 11.667
+    },
+    {
+      "notebook": "math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 10.566
+    },
+    {
+      "notebook": "math-for-machine-learning/02_least_squares/normal_equations.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.311
+    },
+    {
+      "notebook": "math-for-machine-learning/02_least_squares/projection_geometry.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 3.441
+    },
+    {
+      "notebook": "math-for-machine-learning/02_least_squares/pseudoinverse.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.007
+    },
+    {
+      "notebook": "math-for-machine-learning/02_least_squares/ridge_regression.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.714
+    },
+    {
+      "notebook": "math-for-machine-learning/03_optimization/gauss_newton.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.07
+    },
+    {
+      "notebook": "math-for-machine-learning/03_optimization/gradient_descent.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.22
+    },
+    {
+      "notebook": "math-for-machine-learning/03_optimization/levenberg_marquardt.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.972
+    },
+    {
+      "notebook": "math-for-machine-learning/03_optimization/newton_method.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 5.152
+    },
+    {
+      "notebook": "math-for-machine-learning/03_optimization/trust_region_dogleg.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.667
+    },
+    {
+      "notebook": "math-for-machine-learning/04_constrained_optimization/duality.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.434
+    },
+    {
+      "notebook": "math-for-machine-learning/04_constrained_optimization/kkt.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.127
+    },
+    {
+      "notebook": "math-for-machine-learning/04_constrained_optimization/lagrange_multipliers.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 3.61
+    },
+    {
+      "notebook": "math-for-machine-learning/04_constrained_optimization/svm_from_scratch.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 4.132
+    },
+    {
+      "notebook": "Meta_Learning/MAML_and_Fast_Adaptation.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 51.141
+    },
+    {
+      "notebook": "Probabilistic_Graphs_and_State/Belief_Architecture.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 12.829
+    },
+    {
+      "notebook": "Probabilistic_Graphs_and_State/Inference_Algorithms_and_Causality.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 10.326
+    },
+    {
+      "notebook": "Reasoning_and_Planning/MCTS_Lookahead_Planning.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 7.662
+    },
+    {
+      "notebook": "State_Space_Models/SSM_S4_Mamba_HiPPO.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 10.92
+    },
+    {
+      "notebook": "World_Models/Dreamer_JEPA_World_Models.ipynb",
+      "status": "passed",
+      "elapsed_seconds": 40.44
+    }
+  ]
+}

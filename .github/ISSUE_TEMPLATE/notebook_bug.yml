@@ -1,0 +1,50 @@
+name: Notebook bug or mathematical correction
+description: Report an execution error, incorrect derivation, misleading plot, or broken link.
+title: "[Notebook] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep the reproduction small. Include versions for execution errors.
+        Remove private data, passwords, and access tokens from tracebacks and outputs.
+  - type: input
+    id: notebook
+    attributes:
+      label: Notebook or file
+      description: Include its repository path and the relevant cell or section.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you encounter the problem?
+      options:
+        - GitHub preview / written explanation
+        - Google Colab
+        - Local Jupyter on Windows
+        - Local Jupyter on macOS / Linux
+        - Other environment
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback or failing output
+      render: text
+  - type: textarea
+    id: versions
+    attributes:
+      label: Python and package versions
+      description: Include relevant NumPy, SciPy, NetworkX, or PyTorch versions for execution errors.
