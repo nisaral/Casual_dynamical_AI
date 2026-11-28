@@ -70,13 +70,10 @@ No notebook from the four-module math roadmap is missing. The remaining work is
    collision monitor, or independently enforced real-world safety layer.
 7. Some older LaTeX Python strings still emit non-failing escape-sequence warnings;
    cleaning these is minor future hardening, not missing mathematical coverage.
-8. A license still needs to be selected. Public availability does not make the
-   material MIT-licensed or grant reuse rights.
 
 For learner onboarding and outreach, [START_HERE.md](START_HERE.md) now provides
 all 30 notebook / Colab links, [CONTRIBUTING.md](CONTRIBUTING.md) explains how to
-help, and [OUTREACH.md](OUTREACH.md) has a measured launch plan. Choosing a license
-and collecting feedback from actual beginners are the next community priorities.
+help, and [OUTREACH.md](OUTREACH.md) has a measured launch plan. Collecting feedback from actual beginners is the next community priority.
 
 ## Expansion milestones — planned, not implemented
 
