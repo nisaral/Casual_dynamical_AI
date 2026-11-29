@@ -156,5 +156,4 @@ before trying a later demo.
 - Ask questions or propose clearer explanations with [CONTRIBUTING.md](CONTRIBUTING.md).
 - Share this page with a study group; [OUTREACH.md](OUTREACH.md) includes short,
   accurate descriptions you can adapt.
-- Before redistributing or adapting the material, ask the maintainer: no license
-  has been selected yet.
+- The material is [MIT-licensed](LICENSE): reuse and adapt it with attribution.

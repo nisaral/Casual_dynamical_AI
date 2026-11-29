@@ -238,7 +238,6 @@ Know someone learning ML? Share [the starter guide](https://github.com/nisaral/C
 or use the short posts in [OUTREACH.md](OUTREACH.md). Useful feedback and clearer
 explanations matter more than a star count.
 
-**License:** no license has been selected yet. Public visibility is not a grant of
-reuse rights; ask the maintainer before redistributing the material.
+**License:** [MIT](LICENSE). You are free to use, adapt, and share the notebooks with attribution.
 
 > **Disclaimer:** This repo is for educational and research exploration purposes. I'm just an enthusiast trying to understand how we build the "whole car" of intelligence, not just the engine.

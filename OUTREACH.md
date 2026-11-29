@@ -21,8 +21,7 @@ project title is **Causal-Dynamical AI**.
 
 ## Owner decisions before a wider launch
 
-1. **Choose a license.** The repo currently has none. Do not advertise it as
-   MIT-licensed or promise permission to adapt / redistribute it until one is chosen.
+1. **Choose a license.** Done: the repo is [MIT-licensed](LICENSE).
 2. Pick one notebook as the first lesson rather than asking people to read the
    entire series. Vector spaces is a foundations entry; the toy-grid MPC demo is
    the visual hook for people already comfortable with PyTorch.
