@@ -389,9 +389,9 @@ def build_fundamental_subspaces():
 ---
 
 ## 🎯 The 5-Step Methodology
-1. **Derive It**: Formulate the 4 fundamental subspaces, prove orthogonality of row space and nullspace ($\operatorname{Row}(A) \perp \operatorname{Null}(A)$).
+1. **Derive It**: Formulate the 4 fundamental subspaces, prove orthogonality of row space and nullspace ($\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$).
 2. **Implement From Scratch**: Compute orthonormal bases for all 4 subspaces and construct orthogonal projection matrices without black-box functions.
-3. **Benchmark & Verify**: Validate orthogonality ($\langle v_r, v_n \rangle = 0$) and compare against `scipy.linalg.null_space` and `scipy.linalg.orth`.
+3. **Benchmark & Verify**: Validate orthogonality ($\\langle v_r, v_n \\rangle = 0$) and compare against `scipy.linalg.null_space` and `scipy.linalg.orth`.
 4. **Visualize**: 3D geometric plot displaying a vector $x$ decomposed into its row space component $x_r$ and nullspace component $x_n$.
 5. **Machine Learning Application**: Representation Invariance and Adversarial Geometry: why network layers are completely blind to perturbations in their nullspaces.
 """
@@ -923,7 +923,7 @@ for i in range(2):
     val = vals_2d[i]
     ax1.quiver(0, 0, val * vec[0], val * vec[1], angles='xy', scale_units='xy', scale=1, 
                color='crimson' if i==1 else 'forestgreen', lw=2.5, 
-               label=rf'$v_{i+1}$ ($\lambda={val:.2f}$)')
+               label=rf'$v_{i+1}$ ($\\lambda={val:.2f}$)')
 
 ax1.set_aspect('equal')
 ax1.set_xlim(-3.5, 3.5)
@@ -936,7 +936,7 @@ ax2 = fig.add_subplot(132, projection='3d')
 X, Y = np.meshgrid(np.linspace(-2, 2, 40), np.linspace(-2, 2, 40))
 Z_pos = A_2d[0, 0]*X**2 + 2*A_2d[0, 1]*X*Y + A_2d[1, 1]*Y**2
 ax2.plot_surface(X, Y, Z_pos, cmap='viridis', alpha=0.8)
-ax2.set_title(r"Positive Definite: $A \succ 0$ (Minimum)", fontweight='bold')
+ax2.set_title(r"Positive Definite: $A \\succ 0$ (Minimum)", fontweight='bold')
 ax2.set_xlabel('x1')
 ax2.set_ylabel('x2')
 
@@ -945,7 +945,7 @@ ax3 = fig.add_subplot(133, projection='3d')
 A_saddle = np.array([[2.0, 0.0], [0.0, -2.0]])
 Z_sad = A_saddle[0, 0]*X**2 + A_saddle[1, 1]*Y**2
 ax3.plot_surface(X, Y, Z_sad, cmap='coolwarm', alpha=0.8)
-ax3.set_title(r"Indefinite: $\lambda_1 > 0 > \lambda_2$ (Saddle)", fontweight='bold')
+ax3.set_title(r"Indefinite: $\\lambda_1 > 0 > \\lambda_2$ (Saddle)", fontweight='bold')
 ax3.set_xlabel('x1')
 ax3.set_ylabel('x2')
 
@@ -1005,8 +1005,8 @@ def plot_traj(H, traj, ax, title):
     ax.set_aspect('equal')
     ax.legend()
 
-plot_traj(H_well, traj_well, ax1, r"Well-Conditioned ($\kappa = 1.11$): Smooth Convergence")
-plot_traj(H_ill, traj_ill, ax2, r"Ill-Conditioned Ravine ($\kappa = 20.0$): Violent Oscillation")
+plot_traj(H_well, traj_well, ax1, r"Well-Conditioned ($\\kappa = 1.11$): Smooth Convergence")
+plot_traj(H_ill, traj_ill, ax2, r"Ill-Conditioned Ravine ($\\kappa = 20.0$): Violent Oscillation")
 
 plt.tight_layout()
 plt.show()
@@ -1240,9 +1240,9 @@ stage3 = U_g @ stage2
 
 fig, axes = plt.subplots(1, 4, figsize=(16, 4))
 titles = [
-    r"0. Unit Sphere in $\mathbb{R}^2$",
+    r"0. Unit Sphere in $\\mathbb{R}^2$",
     r"1. Rotate by $V^T$",
-    r"2. Stretch by $\Sigma = \operatorname{diag}(\sigma_1, \sigma_2)$",
+    r"2. Stretch by $\\Sigma = \\operatorname{diag}(\\sigma_1, \\sigma_2)$",
     r"3. Rotate by $U$ into $A x$"
 ]
 stages = [stage0, stage1, stage2, stage3]
@@ -1258,8 +1258,8 @@ for ax, pts, title, col in zip(axes, stages, titles, colors):
     ax.axvline(0, color='black', lw=0.5, alpha=0.4)
 
 ax_final = axes[3]
-ax_final.quiver(0, 0, s_g[0]*U_g[0, 0], s_g[0]*U_g[1, 0], angles='xy', scale_units='xy', scale=1, color='blue', lw=2, label=r'$\sigma_1 u_1$')
-ax_final.quiver(0, 0, s_g[1]*U_g[0, 1], s_g[1]*U_g[1, 1], angles='xy', scale_units='xy', scale=1, color='green', lw=2, label=r'$\sigma_2 u_2$')
+ax_final.quiver(0, 0, s_g[0]*U_g[0, 0], s_g[0]*U_g[1, 0], angles='xy', scale_units='xy', scale=1, color='blue', lw=2, label=r'$\\sigma_1 u_1$')
+ax_final.quiver(0, 0, s_g[1]*U_g[0, 1], s_g[1]*U_g[1, 1], angles='xy', scale_units='xy', scale=1, color='green', lw=2, label=r'$\\sigma_2 u_2$')
 ax_final.legend(loc='upper left')
 
 plt.tight_layout()

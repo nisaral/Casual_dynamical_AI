@@ -607,7 +607,7 @@ im = ax.imshow(half_lives, cmap="viridis", aspect="auto")
 ax.set_xticks(range(len(deltas))); ax.set_xticklabels([str(d) for d in deltas])
 ax.set_yticks(range(len(lambdas))); ax.set_yticklabels([str(l) for l in lambdas])
 ax.set_xlabel(r"step size $\Delta$"); ax.set_ylabel(r"continuous $\lambda$")
-ax.set_title("Memory half-life (steps) vs $(\lambda, \Delta)$")
+ax.set_title(r"Memory half-life (steps) vs $(\lambda, \Delta)$")
 for i in range(len(lambdas)):
     for j in range(len(deltas)):
         ax.text(j, i, f"{half_lives[i, j]:.1f}", ha="center", va="center",
