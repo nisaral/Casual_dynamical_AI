@@ -1,5 +1,9 @@
 # From Causal-Dynamical Foundations to Robotic World Models
 
+The repository is [MIT-licensed](LICENSE). For the detailed software choices,
+PR-sized coding plan, simulation sequence, and Dreamer-style imagination work,
+see [WORLD_MODELS_ROBOTICS_PLAN.md](WORLD_MODELS_ROBOTICS_PLAN.md).
+
 ## Completed scope
 
 The original causal-dynamical curriculum has 13 notebooks covering dynamics, causal
@@ -70,13 +74,18 @@ No notebook from the four-module math roadmap is missing. The remaining work is
    collision monitor, or independently enforced real-world safety layer.
 7. Some older LaTeX Python strings still emit non-failing escape-sequence warnings;
    cleaning these is minor future hardening, not missing mathematical coverage.
-8. A license still needs to be selected. Public availability does not make the
-   material MIT-licensed or grant reuse rights.
 
 For learner onboarding and outreach, [START_HERE.md](START_HERE.md) now provides
 all 30 notebook / Colab links, [CONTRIBUTING.md](CONTRIBUTING.md) explains how to
-help, and [OUTREACH.md](OUTREACH.md) has a measured launch plan. Choosing a license
-and collecting feedback from actual beginners are the next community priorities.
+help, and [OUTREACH.md](OUTREACH.md) has a measured launch plan. Collecting feedback
+from actual beginners and shipping small, reproducible lessons are the next
+community priorities.
+
+The public front door is now the browser campaign [Agent Loop](explore/index.html)
+([INTERACTIVE_LEARNING.md](INTERACTIVE_LEARNING.md)). The **next notebooks to
+write** (optional Jupyter labs, then Phase 9 pendulum / arm / true-model MPC) are
+specified in [NEXT_NOTEBOOKS.md](NEXT_NOTEBOOKS.md). That notebook batch is
+planned, not implemented. It does not replace Phases 10–17 below.
 
 ## Expansion milestones — planned, not implemented
 
@@ -121,6 +130,8 @@ robotics_world_models/
 
 This layout is a proposal; these directories do not exist yet. Keep pedagogical
 derivations in notebooks, but put reusable agent components in importable modules.
+The detailed plan turns this layout into an installable `src/robotics_world_models/`
+package; neither layout is implemented yet.
 
 ### Evidence required before claiming a research result
 
@@ -140,3 +151,8 @@ hardware authorization, calibrated sensing, torque / speed limits, a watchdog,
 emergency stop, collision checks, and an independent conservative fallback first.
 Keep experimental learned models outside the low-level safety controller. A notebook
 QP or learned collision classifier is not a hardware safety certificate.
+
+After the Phase 14 simulated capstone, the detailed plan proposes three optional
+extensions: Phase 15 visual / JEPA world models, Phase 16 ROS 2 / Gazebo integration,
+and Phase 17 separately authorized hardware work. These are future milestones,
+not additional completed curriculum phases.
