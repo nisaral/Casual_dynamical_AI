@@ -64,6 +64,7 @@ Describe the learning problem, what changed, and exactly what you verified. Do n
 call a toy example a faithful DreamerV3, V-JEPA, S4, or robotics reproduction. New
 empirical claims need the baselines and evaluation evidence in [ROADMAP.md](ROADMAP.md).
 
-This repository does not yet have a license. Start with questions and corrections;
-discuss substantial contributions or redistribution with the maintainer before
-proceeding. Do not assume MIT terms from older badges.
+This repository is [MIT-licensed](LICENSE). Unless separately agreed with the
+maintainer, contributions are submitted under the same terms. Preserve attribution
+and license notices, and identify the licenses of any third-party code or assets
+you propose adding.

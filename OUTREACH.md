@@ -5,6 +5,8 @@ to announce a production robot system or promise research results we do not have
 
 ## What is ready to share
 
+- **MIT-licensed** code and documentation: use, adapt, and share while preserving
+  [the license notice](LICENSE). External software and references keep their own terms.
 - **30 executable Python notebooks**, with a recorded 30/30 local execution result.
 - **17 math notebooks** plus dynamics, causal inference, SSMs, planning, toy world
   models, and meta-learning.
@@ -16,17 +18,19 @@ Share this entry point:
 
 https://github.com/nisaral/Casual_dynamical_AI/blob/main/START_HERE.md
 
+For a no-install first contact, the campaign is [`explore/index.html`](explore/index.html)
+(Agent Loop). Until GitHub Pages is enabled, people clone or download that folder
+and open the file locally.
+
 Use the actual GitHub spelling, `Casual_dynamical_AI`, in URLs even though the
 project title is **Causal-Dynamical AI**.
 
 ## Owner decisions before a wider launch
 
-1. **Choose a license.** The repo currently has none. Do not advertise it as
-   MIT-licensed or promise permission to adapt / redistribute it until one is chosen.
-2. Pick one notebook as the first lesson rather than asking people to read the
+1. Pick one notebook as the first lesson rather than asking people to read the
    entire series. Vector spaces is a foundations entry; the toy-grid MPC demo is
    the visual hook for people already comfortable with PyTorch.
-3. Decide how much time you can spend answering questions. A small, responsive
+2. Decide how much time you can spend answering questions. A small, responsive
    study group is more useful than an unattended discussion board.
 
 ## A two-week outreach experiment

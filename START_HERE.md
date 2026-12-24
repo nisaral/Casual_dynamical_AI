@@ -5,6 +5,11 @@ reading club. Pick a route, run one notebook, and change something small enough 
 you can predict what should happen. The repository has **30 notebooks**: 17 on math
 for ML and 13 on dynamics, causal inference, memory, planning, and adaptation.
 
+Want the whole thesis in one sitting before any notebook? Play
+[Agent Loop](explore/index.html) in the browser (no Python). Seven rooms cover
+stability, Bayes, do-calculus, memory, MCTS, a lying world model, and a plant
+shift. Then come back here for the proofs.
+
 ## Choose a learning path
 
 | Route | Helpful background | Suggested order |
@@ -20,6 +25,9 @@ are **future work**, not features already available here. See [ROADMAP.md](ROADM
 
 ## Your first session
 
+0. Optional: open [Agent Loop](explore/index.html) and walk the campaign (World →
+   Cause → Memory → Act → Adapt). **Intervene** and **Dream** are the two ideas
+   the rest of the repo exists to make precise.
 1. Open [Vector spaces](math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb)
    on GitHub to see the explanations and saved plots.
 2. [Open it in Colab](https://colab.research.google.com/github/nisaral/Casual_dynamical_AI/blob/main/math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb),
@@ -156,5 +164,5 @@ before trying a later demo.
 - Ask questions or propose clearer explanations with [CONTRIBUTING.md](CONTRIBUTING.md).
 - Share this page with a study group; [OUTREACH.md](OUTREACH.md) includes short,
   accurate descriptions you can adapt.
-- Before redistributing or adapting the material, ask the maintainer: no license
-  has been selected yet.
+- Use, adapt, and share the material under the [MIT license](LICENSE), preserving
+  its notice. Third-party software, papers, datasets, and assets keep their own terms.
