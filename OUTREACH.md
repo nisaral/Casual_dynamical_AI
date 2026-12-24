@@ -27,10 +27,11 @@ project title is **Causal-Dynamical AI**.
 
 ## Owner decisions before a wider launch
 
-1. Pick one notebook as the first lesson rather than asking people to read the
+1. **Choose a license.** Done: the repo is [MIT-licensed](LICENSE).
+2. Pick one notebook as the first lesson rather than asking people to read the
    entire series. Vector spaces is a foundations entry; the toy-grid MPC demo is
    the visual hook for people already comfortable with PyTorch.
-2. Decide how much time you can spend answering questions. A small, responsive
+3. Decide how much time you can spend answering questions. A small, responsive
    study group is more useful than an unattended discussion board.
 
 ## A two-week outreach experiment

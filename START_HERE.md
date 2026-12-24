@@ -164,5 +164,4 @@ before trying a later demo.
 - Ask questions or propose clearer explanations with [CONTRIBUTING.md](CONTRIBUTING.md).
 - Share this page with a study group; [OUTREACH.md](OUTREACH.md) includes short,
   accurate descriptions you can adapt.
-- Use, adapt, and share the material under the [MIT license](LICENSE), preserving
-  its notice. Third-party software, papers, datasets, and assets keep their own terms.
+- The material is [MIT-licensed](LICENSE): reuse and adapt it with attribution.

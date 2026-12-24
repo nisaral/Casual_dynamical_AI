@@ -1370,6 +1370,35 @@ print(f"Top 2 Principal Components capture {np.sum(explained_variance_ratio[:2])
         )
     )
 
+
+    c.append(
+        nbf.v4.new_markdown_cell(
+            r"""## Check your understanding: low-rank approximation
+
+Use the matrix below to build its rank-$k$ approximation from the first $k$ columns of $U$ and
+the first $k$ rows of $V^T$. Before running the check, predict how increasing $k$ changes
+the squared reconstruction error $\|A - A_k\|_F^2$.
+
+The Eckart–Young–Mirsky theorem says this error equals the sum of the squares of the
+discarded singular values. The code checks that identity at ranks 1 and 2. Try changing a
+matrix entry and rerunning the check."""
+        )
+    )
+    c.append(
+        nbf.v4.new_code_cell(
+            """exercise_matrix = np.array([[3.0, 1.0, 0.0], [0.0, 2.0, 1.0], [1.0, 0.0, 1.0]])
+u_ex, s_ex, vt_ex = np.linalg.svd(exercise_matrix, full_matrices=False)
+
+for k in (1, 2):
+    rank_k = (u_ex[:, :k] * s_ex[:k]) @ vt_ex[:k, :]
+    squared_error = np.linalg.norm(exercise_matrix - rank_k, ord="fro") ** 2
+    discarded_energy = np.sum(s_ex[k:] ** 2)
+    np.testing.assert_allclose(squared_error, discarded_energy, rtol=1e-12)
+    print(f"rank {k}: squared error = {squared_error:.6f}")
+"""
+        )
+    )
+
     nb["cells"] = c
     save_nb(nb, LA_DIR / "svd_from_scratch.ipynb")
 
