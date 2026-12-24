@@ -3,11 +3,14 @@
 [![Notebook validation](https://github.com/nisaral/Casual_dynamical_AI/actions/workflows/notebooks.yml/badge.svg)](https://github.com/nisaral/Casual_dynamical_AI/actions/workflows/notebooks.yml)
 [![30 notebooks](https://img.shields.io/badge/notebooks-30-blue)](START_HERE.md#notebook-index)
 [![Python 3.12 tested](https://img.shields.io/badge/Python-3.12%20tested-blue)](START_HERE.md#run-locally)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nisaral/Casual_dynamical_AI/blob/main/math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb)
 
 **Learn the math behind AI that remembers, reasons about interventions, and plans.**
-Work through 30 executable Python notebooks, from vector spaces and gradients to
-causal graphs, state-space models, and small learned world models.
+Start in the browser with [Agent Loop](explore/index.html) — one campaign for the
+whole curriculum. Then work through 30 executable Python notebooks, from vector
+spaces and gradients to causal graphs, state-space models, and small learned world
+models.
 
 **Derive → implement → verify → visualize → connect to AI.** Read the saved outputs
 on GitHub, or run a notebook in Colab without setting up a local environment.
@@ -20,6 +23,7 @@ The full suite runs on CPU; a GPU is not required.
 
 | You want to… | Start with | What comes next |
 |--------------|------------|-----------------|
+| Feel every idea in one sitting | [Agent Loop](explore/index.html) (browser, no install) | The matching notebook behind each room |
 | Learn the math behind ML | [Vector spaces](math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb) | Least squares → optimization → constrained optimization / SVMs |
 | Understand dynamics and memory | [Flows on the line](Calculus%20%26%20Dynamics/1D%20flows/Stability%20%26%20Potential/Flows_on_the_Line.ipynb) | Stability → phase planes → chaos → SSMs |
 | See an agent plan | [MCTS look-ahead](Reasoning_and_Planning/MCTS_Lookahead_Planning.ipynb) | [Learned world models and MPC](World_Models/Dreamer_JEPA_World_Models.ipynb) → adaptation |
@@ -105,8 +109,13 @@ implementation. The repository now also includes a completed **17-notebook
 linear algebra, least squares, optimization, and constrained optimization / SVMs.
 Together with the 13 core notebooks, that makes **30 notebooks**.
 
-The next integration / robotics work and its acceptance criteria are in
-[ROADMAP.md](ROADMAP.md). The latest machine-readable execution results live in
+The next **notebooks** to write — short interactive labs, then pendulum / planar-arm
+/ true-model MPC — are in [NEXT_NOTEBOOKS.md](NEXT_NOTEBOOKS.md). That batch is
+planned, not implemented. The later integration / robotics work and its acceptance
+criteria are in [ROADMAP.md](ROADMAP.md). The detailed software stack, coding
+sequence, simulator choices, and Dreamer-style expansion are in
+[WORLD_MODELS_ROBOTICS_PLAN.md](WORLD_MODELS_ROBOTICS_PLAN.md).
+The latest machine-readable execution results live in
 [reports/notebook-validation.json](reports/notebook-validation.json).
 
 ---
@@ -142,12 +151,16 @@ Causal-Dynamical-AI/
 │   ├── 02_least_squares/
 │   ├── 03_optimization/
 │   └── 04_constrained_optimization/
+├── explore/                             # Agent Loop — browser campaign (no install)
 ├── scripts/                             # notebook builders / executors
 ├── START_HERE.md                        # Beginner paths and all 30 Colab links
+├── INTERACTIVE_LEARNING.md              # Why the loop exists; room map
 ├── LEARNING_GUIDE.md                    # plain-language study path
 ├── CONTRIBUTING.md                      # Questions, corrections, and notebook contributions
 ├── OUTREACH.md                          # Share-ready copy and learner outreach plan
 ├── ROADMAP.md                           # Remaining world-model / robotics milestones
+├── WORLD_MODELS_ROBOTICS_PLAN.md         # Software, simulation, and implementation plan
+├── LICENSE                              # MIT terms for reuse and contributions
 ├── reports/notebook-validation.json     # Fresh-kernel execution summary
 ├── requirements.txt
 └── Readme.md

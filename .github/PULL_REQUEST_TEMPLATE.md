@@ -16,5 +16,5 @@ List the exact notebook execution / numerical checks you ran and their results.
 - [ ] I separated educational demos from unverified research / robotics claims.
 - [ ] I removed private information and secrets from outputs.
 
-For substantial contributions, discuss the repository's pending license selection
-with the maintainer first.
+Contributions follow the repository's [MIT license](https://github.com/nisaral/Casual_dynamical_AI/blob/main/LICENSE).
+Identify and preserve notices for any third-party code or assets you add.

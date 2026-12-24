@@ -3,6 +3,7 @@
 [![Python 3.12 tested](https://img.shields.io/badge/Python-3.12%20tested-blue.svg)](../START_HERE.md#run-locally)
 [![NumPy](https://img.shields.io/badge/numpy-1.24+-green.svg)](https://numpy.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-orange.svg)](https://pytorch.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nisaral/Casual_dynamical_AI/blob/main/math-for-machine-learning/01_linear_algebra/vector_spaces.ipynb)
 
 > *"A certificate verifies that you studied mathematics; a mathematically substantial portfolio demonstrates that you can actually invent, debug, and reason with it."*
@@ -13,8 +14,9 @@ against independent numerical references before connecting them to ML applicatio
 
 **New to the series?** [Start here](../START_HERE.md) for prerequisites and learning
 paths, or use [the complete notebook / Colab index](../START_HERE.md#notebook-index).
-All 17 math notebooks are implemented. No license has been selected yet; the parent
-repository is not currently MIT-licensed.
+All 17 math notebooks are implemented and the repository is [MIT-licensed](../LICENSE).
+Keep the license notice when reusing the material; external references and software
+retain their own licenses.
 
 ---
 

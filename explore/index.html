@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Loop — play the whole Causal-Dynamical curriculum</title>
+  <meta name="description" content="A browser campaign for dynamics, causality, memory, planning, world models, and adaptation. Notebooks stay the proofs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to room</a>
+  <header class="top">
+    <div class="brand">
+      <p class="kicker">Causal-Dynamical AI</p>
+      <h1>Agent Loop</h1>
+      <p class="tag">Play every idea in this repo. Then open the notebook for the derivation.</p>
+    </div>
+    <div class="meter" id="meter" aria-label="Insights collected"></div>
+  </header>
+
+  <div class="agent" id="agent" aria-label="Agent you are building"></div>
+  <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+  <nav class="rooms" id="nav" aria-label="Rooms"></nav>
+
+  <div class="shell">
+    <main id="stage" class="stage" tabindex="-1"></main>
+    <aside class="coach" id="coach" aria-live="polite"></aside>
+  </div>
+
+  <footer class="foot">
+    <p>Toy worlds on a CPU page. Educational, in-distribution, not a robot or a DreamerV3 clone.</p>
+    <p>
+      <a href="../START_HERE.md">Notebooks</a>
+      · <a href="../INTERACTIVE_LEARNING.md">Design</a>
+      · <a href="https://github.com/nisaral/Casual_dynamical_AI">GitHub</a>
+      · <button type="button" class="text" id="reset">Reset progress</button>
+    </p>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/cause.js"></script>
+  <script src="js/memory.js"></script>
+  <script src="js/act.js"></script>
+  <script src="js/math.js"></script>
+  <script>AL.start();</script>
+</body>
+</html>
