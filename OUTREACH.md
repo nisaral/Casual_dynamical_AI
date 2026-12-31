@@ -5,6 +5,8 @@ to announce a production robot system or promise research results we do not have
 
 ## What is ready to share
 
+- **MIT-licensed** code and documentation: use, adapt, and share while preserving
+  [the license notice](LICENSE). External software and references keep their own terms.
 - **30 executable Python notebooks**, with a recorded 30/30 local execution result.
 - **17 math notebooks** plus dynamics, causal inference, SSMs, planning, toy world
   models, and meta-learning.
@@ -15,6 +17,10 @@ to announce a production robot system or promise research results we do not have
 Share this entry point:
 
 https://github.com/nisaral/Casual_dynamical_AI/blob/main/START_HERE.md
+
+For a no-install first contact, the campaign is [`explore/index.html`](explore/index.html)
+(Agent Loop). Until GitHub Pages is enabled, people clone or download that folder
+and open the file locally.
 
 Use the actual GitHub spelling, `Casual_dynamical_AI`, in URLs even though the
 project title is **Causal-Dynamical AI**.
